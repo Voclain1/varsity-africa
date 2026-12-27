@@ -58,7 +58,7 @@ export default function Home() {
                 <span className="float-tile t2" aria-hidden="true">🌍</span>
                 <span className="float-tile t3" aria-hidden="true">🏆</span>
               </span>{' '}
-              &amp; beyond
+              <span className="hero-amp">&amp; beyond</span>
             </span>
           </h1>
           <p className="hero-sub">
