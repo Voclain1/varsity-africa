@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Breadcrumbs, CtaBand, PillarPills } from '@/components/Inner';
+import { Icon } from '@/components/Icon';
 
 const company = [
   { href: '/about', label: 'About' }, { href: '/contact', label: 'Contact' },
@@ -31,7 +32,7 @@ export default function StaticPage({ title, eyebrow = 'Varsity Africa', intro, c
               ))}</ol>
             </nav>
             <div className="side-card side-dark">
-              <p className="side-icon" aria-hidden="true">🎓</p>
+              <p className="side-icon" aria-hidden="true"><Icon name="admissions" size={48} /></p>
               <h3>Start with a guide</h3>
               <p>Admissions, scholarships, exams and study abroad — in plain language.</p>
               <PillarPills />

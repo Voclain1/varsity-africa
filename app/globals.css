@@ -423,3 +423,30 @@ img,svg,video{max-width:100%;height:auto}
   .breadcrumbs li{min-width:0;max-width:100%}
   .breadcrumbs [aria-current]{display:block;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:40px;padding-top:0;padding-bottom:0}
 }
+
+/* Modern SVG icons — no emojis */
+.va-icon{display:block;flex:none}
+.float-tile{color:var(--green)}
+.float-tile.t2{color:#9a6500}
+.bento-globe{color:var(--amber)}
+.pillar-icon{color:var(--green-2);display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.pillar-featured .pillar-icon{color:var(--amber);background:#1c1c1c;border-color:#333}
+.pillar-arrow{color:var(--green-2)}
+.pillar-featured .pillar-arrow{color:var(--amber)}
+.visual-icon{color:var(--green);display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,var(--amber-soft),#fff);border:1px solid #f0cf8a;flex:none}
+.guide-art-icon{color:rgba(255,255,255,.94);filter:drop-shadow(0 14px 24px rgba(0,0,0,.30))}
+.feature-title{display:flex;align-items:center;gap:12px}
+.feature-title .va-icon{color:var(--green-2)}
+.bento-dark .feature-title .va-icon{color:var(--amber)}
+.side-icon{color:var(--amber)}
+.empty-icon{color:var(--green-2);display:grid;place-items:center}
+@media(max-width:620px){
+  .float-tile .va-icon{width:18px;height:18px}
+  .bento-globe .va-icon{width:46px;height:46px}
+  .visual-icon{width:48px;height:48px;border-radius:14px}
+  .visual-icon .va-icon{width:28px;height:28px}
+  .guide-art-icon .va-icon{width:58px;height:58px}
+}
+.float-tile .va-icon{width:26px;height:26px}
+.guide-art-icon .va-icon{width:76px;height:76px}
+@media(max-width:620px){.float-tile .va-icon{width:19px;height:19px}.guide-art-icon .va-icon{width:58px;height:58px}}

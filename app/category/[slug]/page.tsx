@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { categories, site } from '@/lib/site';
 import { getPosts } from '@/lib/posts';
-import { Breadcrumbs, GuideCard, CtaBand, PillarPills, icons } from '@/components/Inner';
+import { Breadcrumbs, GuideCard, CtaBand, PillarPills } from '@/components/Inner';
+import { Icon } from '@/components/Icon';
 
 export function generateStaticParams() { return categories.map((c) => ({ slug: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -47,7 +48,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="page-hero">
         <div className="wrap">
           <Breadcrumbs trail={[{ label: 'Home', href: '/' }, { label: c.name }]} />
-          <p className="chip"><span className="chip-dot" /> {icons[c.slug]} Explore by goal</p>
+          <p className="chip"><span className="chip-dot" /> Explore by goal</p>
           <h1>{c.name}</h1>
           <p className="page-hero-sub">{c.desc}</p>
           <div className="hero-stat-pills">
@@ -67,7 +68,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <div className="guide-grid">{posts.map((p, i) => <GuideCard key={p.slug} post={p} index={i} />)}</div>
           ) : (
             <div className="empty-card">
-              <p className="empty-icon" aria-hidden="true">{icons[c.slug]}</p>
+              <p className="empty-icon" aria-hidden="true"><Icon name={c.slug} size={56} /></p>
               <h3>Guides coming soon</h3>
               <p>We are preparing {c.name.toLowerCase()} guides checked against official sources. Join deadline alerts below and we will tell you when they land.</p>
             </div>
@@ -82,9 +83,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {others.map((o, i) => (
               <Link key={o.slug} href={`/category/${o.slug}`} className="pillar-row">
                 <span className="pillar-num">0{i + 1}</span>
-                <span className="pillar-icon" aria-hidden="true">{icons[o.slug]}</span>
+                <span className="pillar-icon" aria-hidden="true"><Icon name={o.slug} size={28} /></span>
                 <span className="pillar-text"><strong>{o.name}</strong><small>{o.desc}</small></span>
-                <span className="pillar-arrow" aria-hidden="true">↗</span>
+                <span className="pillar-arrow" aria-hidden="true"><Icon name="arrow" size={20} /></span>
               </Link>
             ))}
           </div>

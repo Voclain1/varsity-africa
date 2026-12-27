@@ -1,14 +1,7 @@
 import Link from 'next/link';
 import { categories, site } from '@/lib/site';
 import { getPosts } from '@/lib/posts';
-
-const icons: Record<string, string> = {
-  admissions: '🎓',
-  scholarships: '🏆',
-  'study-abroad': '🌍',
-  exams: '📝',
-  careers: '💼',
-};
+import { Icon } from '@/components/Icon';
 
 const faqs = [
   {
@@ -54,9 +47,9 @@ export default function Home() {
             <span className="hero-line2">
               <span className="inline-pill">
                 scholarships
-                <span className="float-tile t1" aria-hidden="true">🎓</span>
-                <span className="float-tile t2" aria-hidden="true">🌍</span>
-                <span className="float-tile t3" aria-hidden="true">🏆</span>
+                <span className="float-tile t1" aria-hidden="true"><Icon name="admissions" size={24} /></span>
+                <span className="float-tile t2" aria-hidden="true"><Icon name="study-abroad" size={24} /></span>
+                <span className="float-tile t3" aria-hidden="true"><Icon name="scholarships" size={24} /></span>
               </span>{' '}
               <span className="hero-amp">&amp; beyond</span>
             </span>
@@ -81,7 +74,7 @@ export default function Home() {
           <h2 className="section-title">Clear guidance, <span className="grey">checked at the source</span></h2>
           <div className="bento">
             <article className="bento-card bento-dark bento-wide">
-              <div className="bento-globe" aria-hidden="true">🌍</div>
+              <div className="bento-globe" aria-hidden="true"><Icon name="study-abroad" size={64} /></div>
               <h3>Based in <span className="amber">Nigeria</span>, written for Africa</h3>
               <p>Admissions, exams and scholarships explained the way they actually work here — subject combinations, aggregates, merit lists, proof of funds and all.</p>
               <Link className="btn btn-amber" href="/about">About us ↗</Link>
@@ -125,19 +118,19 @@ export default function Home() {
               {categories.map((c, i) => (
                 <Link key={c.slug} href={`/category/${c.slug}`} className={i === 0 ? 'pillar-row pillar-featured' : 'pillar-row'}>
                   <span className="pillar-num">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="pillar-icon" aria-hidden="true">{icons[c.slug]}</span>
+                  <span className="pillar-icon" aria-hidden="true"><Icon name={c.slug} size={28} /></span>
                   <span className="pillar-text">
                     <strong>{c.name}</strong>
                     <small>{c.desc}</small>
                   </span>
-                  <span className="pillar-arrow" aria-hidden="true">↗</span>
+                  <span className="pillar-arrow" aria-hidden="true"><Icon name="arrow" size={20} /></span>
                 </Link>
               ))}
             </div>
             <aside className="pillar-visual" aria-hidden="true">
-              <div className="visual-card v1"><span>🎓</span><p>Admission, step by step</p></div>
-              <div className="visual-card v2"><span>🏆</span><p>Scholarships you can win</p></div>
-              <div className="visual-card v3"><span>🌍</span><p>Study routes worldwide</p></div>
+              <div className="visual-card v1"><span className="visual-icon"><Icon name="admissions" size={34} /></span><p>Admission, step by step</p></div>
+              <div className="visual-card v2"><span className="visual-icon"><Icon name="scholarships" size={34} /></span><p>Scholarships you can win</p></div>
+              <div className="visual-card v3"><span className="visual-icon"><Icon name="study-abroad" size={34} /></span><p>Study routes worldwide</p></div>
               <p className="visual-vertical">Start exploring ↗</p>
             </aside>
           </div>
@@ -153,7 +146,7 @@ export default function Home() {
             {posts.map((p, i) => (
               <Link key={p.slug} href={`/articles/${p.slug}`} className="guide-card">
                 <span className={`guide-art art-${i % 3}`} aria-hidden="true">
-                  <span className="guide-art-icon">{icons[p.category] ?? '📚'}</span>
+                  <span className="guide-art-icon"><Icon name={p.category} size={76} /></span>
                   <span className="guide-art-tag">{categories.find((c) => c.slug === p.category)?.name ?? p.category}</span>
                 </span>
                 <span className="guide-body">
@@ -199,12 +192,12 @@ export default function Home() {
           <h2 className="section-title">All the help, <span className="grey">in one place</span></h2>
           <div className="bento bento-features">
             <article className="bento-card">
-              <h3>🗓️ Deadline-first guides</h3>
+              <h3 className="feature-title"><Icon name="calendar" size={26} /> Deadline-first guides</h3>
               <p>Preparation checklists timed to real application windows, so nothing important sneaks up on you.</p>
               <div className="mini-ui" aria-hidden="true"><span style={{ width: '82%' }} /><span style={{ width: '64%' }} /><span style={{ width: '45%' }} /></div>
             </article>
             <article className="bento-card">
-              <h3>🧮 Numbers explained</h3>
+              <h3 className="feature-title"><Icon name="nodes" size={26} /> Numbers explained</h3>
               <p>Cut-off marks, aggregates and budgets broken down with worked examples — no maths degree required.</p>
               <div className="mini-sliders" aria-hidden="true">
                 <label>Aggregate <i><b style={{ left: '70%' }} /></i></label>
@@ -213,11 +206,11 @@ export default function Home() {
               </div>
             </article>
             <article className="bento-card">
-              <h3>🔎 Source-checked</h3>
+              <h3 className="feature-title"><Icon name="verify" size={26} /> Source-checked</h3>
               <p>Claims traced to JAMB, WAEC, universities and scholarship bodies. If we cannot verify it, we do not publish it as fact.</p>
             </article>
             <article className="bento-card bento-dark">
-              <h3>🛡️ Scam-aware</h3>
+              <h3 className="feature-title"><Icon name="shield" size={26} /> Scam-aware</h3>
               <p>We flag the traps — fake admission agents, invented fees, “guaranteed” scholarships — before they cost you money.</p>
             </article>
           </div>

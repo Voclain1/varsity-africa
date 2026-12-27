@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPost, getPosts, render } from '@/lib/posts';
 import { categories, site } from '@/lib/site';
-import { Breadcrumbs, GuideCard, CtaBand, fmtDate, icons } from '@/components/Inner';
+import { Breadcrumbs, GuideCard, CtaBand, fmtDate } from '@/components/Inner';
+import { Icon } from '@/components/Icon';
 
 export function generateStaticParams() { return getPosts().map((p) => ({ slug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -65,7 +66,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="page-hero article-hero">
         <div className="wrap narrow">
           <Breadcrumbs trail={[{ label: 'Home', href: '/' }, ...(cat ? [{ label: cat.name, href: `/category/${cat.slug}` }] : []), { label: p.title }]} />
-          <p className="chip"><span className="chip-dot" /> {icons[p.category] ?? '📚'} {cat?.name ?? p.category}</p>
+          <p className="chip"><span className="chip-dot" /> {cat?.name ?? p.category}</p>
           <h1>{p.title}</h1>
           <p className="page-hero-sub">{p.description}</p>
           <div className="hero-stat-pills">
@@ -96,7 +97,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </nav>
             )}
             <div className="side-card side-dark">
-              <p className="side-icon" aria-hidden="true">{icons[p.category] ?? '📚'}</p>
+              <p className="side-icon" aria-hidden="true"><Icon name={p.category} size={48} /></p>
               <h3>More on {cat?.name ?? 'Varsity Africa'}</h3>
               <p>{cat?.desc}</p>
               {cat && <Link className="btn btn-amber" href={`/category/${cat.slug}`}>Browse {cat.name}</Link>}

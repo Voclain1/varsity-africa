@@ -1,14 +1,7 @@
 import Link from 'next/link';
 import { categories } from '@/lib/site';
 import type { Post } from '@/lib/posts';
-
-export const icons: Record<string, string> = {
-  admissions: '🎓',
-  scholarships: '🏆',
-  'study-abroad': '🌍',
-  exams: '📝',
-  careers: '💼',
-};
+import { Icon } from '@/components/Icon';
 
 export function fmtDate(d: string) {
   const dt = new Date(d + 'T00:00:00');
@@ -40,7 +33,7 @@ export function GuideCard({ post, index = 0 }: { post: Post; index?: number }) {
   return (
     <Link href={`/articles/${post.slug}`} className="guide-card">
       <span className={`guide-art art-${index % 3}`} aria-hidden="true">
-        <span className="guide-art-icon">{icons[post.category] ?? '📚'}</span>
+        <span className="guide-art-icon"><Icon name={post.category} size={76} /></span>
         <span className="guide-art-tag">{cat?.name ?? post.category}</span>
       </span>
       <span className="guide-body">
@@ -75,7 +68,7 @@ export function PillarPills({ active }: { active?: string }) {
     <div className="pillar-pills" aria-label="Explore topics">
       {categories.map((c) => (
         <Link key={c.slug} href={`/category/${c.slug}`} className={c.slug === active ? 'pillar-pill is-active' : 'pillar-pill'} aria-current={c.slug === active ? 'page' : undefined}>
-          <span aria-hidden="true">{icons[c.slug]}</span> {c.name}
+          {c.name}
         </Link>
       ))}
     </div>
