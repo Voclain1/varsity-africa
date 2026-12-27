@@ -6,6 +6,8 @@ description: "The major fully-funded scholarship families Nigerians win every ye
 date: "2026-12-27"
 updated: "2026-12-27"
 author: "Varsity Africa"
+featuredImage: "/images/featured/fully-funded-scholarships-nigerians.svg"
+featuredAlt: "Fully-Funded Scholarships for Nigerians — Varsity Africa featured image"
 tags: ["scholarships"]
 ---
 

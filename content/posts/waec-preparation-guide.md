@@ -6,6 +6,8 @@ description: "How to prepare for WAEC/NECO with a subject-by-subject plan, past-
 date: "2026-12-27"
 updated: "2026-12-27"
 author: "Varsity Africa"
+featuredImage: "/images/featured/waec-preparation-guide.svg"
+featuredAlt: "WAEC Preparation Guide — Varsity Africa featured image"
 tags: ["exams"]
 ---
 

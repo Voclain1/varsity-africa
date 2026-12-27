@@ -521,3 +521,11 @@ img,svg,video{max-width:100%;height:auto}
   .article-card{padding:20px 14px}
   .breadcrumbs [aria-current]{max-width:44vw}
 }
+
+/* Featured images on listing cards (28 Dec 2026) */
+.guide-art{position:relative;display:block;aspect-ratio:8/5;min-height:0;overflow:hidden;background:var(--green);max-width:100%}
+.guide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.guide-card:hover .guide-img{transform:scale(1.04)}
+.guide-art-tag{z-index:1;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:620px){.guide-art{min-height:0}.guide-img{width:100%}}
+@media(prefers-reduced-motion:reduce){.guide-img{transition:none}.guide-card:hover .guide-img{transform:none}}

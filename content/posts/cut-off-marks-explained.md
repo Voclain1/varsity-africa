@@ -6,6 +6,8 @@ description: "What cut-off marks really mean, why scoring above the general cut-
 date: "2026-12-27"
 updated: "2026-12-27"
 author: "Varsity Africa"
+featuredImage: "/images/featured/cut-off-marks-explained.svg"
+featuredAlt: "Cut-Off Marks Explained — Varsity Africa featured image"
 tags: ["admissions"]
 ---
 

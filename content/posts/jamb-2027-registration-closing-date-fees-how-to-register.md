@@ -6,6 +6,8 @@ description: "JAMB 2027 registration closes 17 January 2027, e-PIN sales end 15 
 date: "2026-12-28"
 updated: "2026-12-28"
 author: "Varsity Africa"
+featuredImage: "/images/jamb-2027-registration.svg"
+featuredAlt: "JAMB 2027 registration closing date and fees"
 tags: ["JAMB", "UTME", "admissions", "Nigeria"]
 ---
 

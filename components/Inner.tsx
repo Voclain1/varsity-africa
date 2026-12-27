@@ -28,13 +28,12 @@ export function Breadcrumbs({ trail }: { trail: { label: string; href?: string }
   );
 }
 
-export function GuideCard({ post, index = 0 }: { post: Post; index?: number }) {
-  const cat = categories.find((c) => c.slug === post.category);
+export function GuideCard({ post }: { post: Post; index?: number }) {
   return (
     <Link href={`/articles/${post.slug}`} className="guide-card">
-      <span className={`guide-art art-${index % 3}`} aria-hidden="true">
-        <span className="guide-art-icon"><Icon name={post.category} size={76} /></span>
-        <span className="guide-art-tag">{cat?.name ?? post.category}</span>
+      <span className="guide-art">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="guide-img" src={post.featuredImage} alt={post.featuredAlt} width={1200} height={750} loading="lazy" decoding="async" />
       </span>
       <span className="guide-body">
         <strong>{post.title}</strong>

@@ -6,6 +6,8 @@ description: "A practical document checklist so you can apply within days when a
 date: "2026-12-27"
 updated: "2026-12-27"
 author: "Varsity Africa"
+featuredImage: "/images/featured/scholarship-application-checklist.svg"
+featuredAlt: "Scholarship Application Checklist — Varsity Africa featured image"
 tags: ["scholarships"]
 ---
 

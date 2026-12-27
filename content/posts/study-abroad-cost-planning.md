@@ -6,6 +6,8 @@ description: "How to build a realistic study-abroad budget in naira — tuition,
 date: "2026-12-27"
 updated: "2026-12-27"
 author: "Varsity Africa"
+featuredImage: "/images/featured/study-abroad-cost-planning.svg"
+featuredAlt: "Study Abroad Cost Planning — Varsity Africa featured image"
 tags: ["study-abroad"]
 ---
 

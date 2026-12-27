@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { categories, site } from '@/lib/site';
 import { getPosts } from '@/lib/posts';
 import { Icon } from '@/components/Icon';
+import { GuideCard } from '@/components/Inner';
 
 const faqs = [
   {
@@ -143,19 +144,7 @@ export default function Home() {
           <p className="chip"><span className="chip-dot" /> Latest guides</p>
           <h2 className="section-title">Start reading, <span className="grey">start preparing</span></h2>
           <div className="guide-grid">
-            {posts.map((p, i) => (
-              <Link key={p.slug} href={`/articles/${p.slug}`} className="guide-card">
-                <span className={`guide-art art-${i % 3}`} aria-hidden="true">
-                  <span className="guide-art-icon"><Icon name={p.category} size={76} /></span>
-                  <span className="guide-art-tag">{categories.find((c) => c.slug === p.category)?.name ?? p.category}</span>
-                </span>
-                <span className="guide-body">
-                  <strong>{p.title}</strong>
-                  <small>{p.description}</small>
-                  <span className="meta">Updated {p.updated} · Read guide ↗</span>
-                </span>
-              </Link>
-            ))}
+            {posts.map((p) => <GuideCard key={p.slug} post={p} />)}
           </div>
         </div>
       </section>

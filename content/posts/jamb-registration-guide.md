@@ -6,6 +6,8 @@ description: "A calm, step-by-step preparation guide for JAMB UTME registration 
 date: "2026-12-27"
 updated: "2026-12-27"
 author: "Varsity Africa"
+featuredImage: "/images/featured/jamb-registration-guide.svg"
+featuredAlt: "JAMB Registration Guide — Varsity Africa featured image"
 tags: ["admissions"]
 ---
 
