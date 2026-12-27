@@ -291,8 +291,14 @@ img{max-width:100%}
 .inner-cta-form input{min-width:min(300px,100%)}
 .inner-cta-watermark{position:absolute;right:-.05em;bottom:-.38em;margin:0;font-size:clamp(56px,9vw,130px);font-weight:800;letter-spacing:-.04em;color:rgba(255,255,255,.09);white-space:nowrap;pointer-events:none;line-height:1}
 @media(max-width:960px){
-  .article-layout{grid-template-columns:1fr}
-  .article-side{position:static;order:-1}
+  /* Mobile article order: contents first, post second, "More on…" card below the post.
+     display:contents lets the sidebar's children join the column flow individually,
+     so the dark side-card no longer sits on top of the article content. */
+  .article-layout{display:flex;flex-direction:column;gap:18px}
+  .article-side{display:contents}
+  .article-layout .toc-card{order:-1}
+  .article-layout .article-card{order:0}
+  .article-layout .side-card{order:1}
   .inner-cta{grid-template-columns:1fr}
 }
 @media(max-width:620px){
