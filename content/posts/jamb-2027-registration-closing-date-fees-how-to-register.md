@@ -90,12 +90,7 @@ As at 28 December 2026, JAMB had not announced an extension. Plan to finish befo
 
 ## Sources and verification
 
-Checked 28 December 2026 against JAMB official news and activity schedule on jamb.gov.ng, with Punch and BusinessDay reporting. Always confirm the latest dates on jamb.gov.ng before you pay, because JAMB can adjust its schedule.
-
-- JAMB official: https://jamb.gov.ng/News
-
-- Punch: https://punchng.com/2027-utme-how-to-register-for-jamb-as-exercise-begins/
-- BusinessDay: https://businessday.ng/education/article/how-to-register-for-2027-utme-as-jamb-opens-registration/
+Checked 28 December 2026 against the [JAMB official news and activity schedule](https://jamb.gov.ng/News), cross-checked with Punch and BusinessDay reporting. Always confirm the latest dates with JAMB before you pay, because its schedule can change.
 
 ## Read next on Varsity Africa
 

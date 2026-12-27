@@ -35,6 +35,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!p) notFound();
   const cat = categories.find((c) => c.slug === p.category);
   let html = await render(p.content);
+  // External links: keep trust, don't hand out followed backlinks.
+  html = html.replace(/<a href="(https?:\/\/[^"]+)"/g, (m, href) =>
+    href.includes('varsityafrica.com') ? m : `<a href="${href}" rel="nofollow noopener noreferrer external" target="_blank"`);
+  // Collapse the Sources section into a compact, muted disclosure.
+  html = html.replace(/<h2>(Sources[^<]*)<\/h2>([\s\S]*?)(?=<h2>|$)/i,
+    (_m, title, body) => `<details class="sources"><summary>${title}</summary><div class="sources-body">${body}</div></details>`);
   const toc: { id: string; text: string }[] = [];
   html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner) => {
     const text = inner.replace(/<[^>]+>/g, '');

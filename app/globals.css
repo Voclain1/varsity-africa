@@ -252,6 +252,17 @@ img{max-width:100%}
 .prose-body th,.prose-body td{border:1px solid var(--line);padding:10px 14px;text-align:left}
 .prose-body th{background:var(--bg)}
 .prose-body code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:.92em}
+.sources{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line);color:#75827a;font-size:13.5px;line-height:1.6}
+.sources summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#8a968e}
+.sources summary::-webkit-details-marker{display:none}
+.sources summary::after{content:"+";font-size:16px;font-weight:700;color:#a8b3ab;margin-left:auto}
+.sources[open] summary::after{content:"–"}
+.sources-body p{margin:0 0 8px}
+.sources-body ul,.sources-body ol{margin:0 0 8px;padding-left:18px}
+.sources-body li{margin:0 0 4px}
+.sources-body li::marker{color:#c3ccc5;font-weight:600}
+.sources-body a{color:#75827a;font-weight:600;text-decoration:underline;text-decoration-color:#c3ccc5;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:anywhere}
+.sources-body strong{color:#75827a}
 .verify-note{background:linear-gradient(140deg,var(--green),#05231c);color:#e8f0eb;border-radius:22px;padding:24px 26px;margin:36px 0 0;font-size:16.5px;line-height:1.65}
 .verify-note strong{color:var(--amber)}
 .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
