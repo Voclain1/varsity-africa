@@ -1,0 +1,7 @@
+import Link from 'next/link'; import {categories,site} from '@/lib/site'; import {getPosts} from '@/lib/posts';
+export default function Home(){const posts=getPosts();return <>
+<div className="hero"><div className="wrap"><p className="eyebrow">Nigeria first · Africa wide</p><h1>Admissions, scholarships and study routes — explained clearly.</h1><p>{site.description}</p><Link className="btn" href="/category/admissions">Start with Admissions</Link><Link className="btn alt" href="/category/scholarships">Find Scholarships</Link></div></div>
+<section><div className="wrap"><h2>Explore by goal</h2><div className="grid">{categories.map(c=><Link className="card" key={c.slug} href={`/category/${c.slug}`}><span className="tag">{c.name}</span><h3>{c.name}</h3><p>{c.desc}</p></Link>)}</div></div></section>
+<section style={{background:'#fff'}}><div className="wrap"><h2>Latest guides</h2><div className="grid">{posts.map(p=><Link className="card" key={p.slug} href={`/articles/${p.slug}`}><span className="tag">{p.category}</span><h3>{p.title}</h3><p>{p.description}</p><p className="meta">Updated {p.updated}</p></Link>)}</div></div></section>
+<section><div className="wrap"><div className="alert"><h2>Never miss a deadline</h2><p>Get scholarship, JAMB, WAEC and admission deadline alerts. Email capture is being connected — join the launch list.</p><form action="/contact"><input type="email" required placeholder="Your email address" aria-label="Email address"/> <button type="submit">Get alerts</button></form></div></div></section>
+</>}

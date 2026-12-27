@@ -1,0 +1,3 @@
+import {site} from '@/lib/site'; import {getPosts} from '@/lib/posts';
+export const dynamic='force-static';
+export function GET(){const items=getPosts().map(p=>`<item><title>${p.title}</title><link>${site.url}/articles/${p.slug}</link><description>${p.description}</description><pubDate>${new Date(p.date).toUTCString()}</pubDate></item>`).join('');return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Varsity Africa</title><link>${site.url}</link><description>${site.description}</description>${items}</channel></rss>`,{headers:{'Content-Type':'application/rss+xml'}})}

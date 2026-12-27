@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next'; import {site,categories} from '@/lib/site'; import {getPosts} from '@/lib/posts';
+export default function sitemap():MetadataRoute.Sitemap{return [{url:site.url,lastModified:new Date()},...categories.map(c=>({url:`${site.url}/category/${c.slug}`})),...getPosts().map(p=>({url:`${site.url}/articles/${p.slug}`,lastModified:new Date(p.updated)})),...['about','contact','privacy','terms','editorial-policy','advertise'].map(s=>({url:`${site.url}/${s}`}))]}
