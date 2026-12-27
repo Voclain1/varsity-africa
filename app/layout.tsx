@@ -1,22 +1,60 @@
 import './globals.css';
 import Link from 'next/link';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { site, categories } from '@/lib/site';
+
+const homeTitle = 'Varsity Africa — Nigeria & Africa Education Guide';
+
+export const viewport: Viewport = { themeColor: '#05231c', width: 'device-width', initialScale: 1 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  alternates: { canonical: '/' },
-  title: { default: `Varsity Africa — ${site.tagline}`, template: '%s | Varsity Africa' },
+  alternates: {
+    canonical: '/',
+    types: { 'application/rss+xml': [{ url: '/rss.xml', title: 'Varsity Africa RSS Feed' }] },
+  },
+  title: { default: homeTitle, template: '%s | Varsity Africa' },
   description: site.description,
-  openGraph: { siteName: site.name, type: 'website', url: site.url, title: `Varsity Africa — ${site.tagline}`, description: site.description },
-  twitter: { card: 'summary_large_image', title: `Varsity Africa — ${site.tagline}`, description: site.description },
+  applicationName: site.name,
+  manifest: '/manifest.webmanifest',
+  formatDetection: { telephone: false, email: false, address: false },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
+  openGraph: { siteName: site.name, type: 'website', locale: 'en_NG', url: site.url, title: homeTitle, description: site.description },
+  twitter: { card: 'summary_large_image', title: homeTitle, description: site.description },
   icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/logo.svg', type: 'image/svg+xml' }], shortcut: '/favicon.svg', apple: '/logo.svg' },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const schema = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url, logo: `${site.url}/logo.svg`, sameAs: Object.values(site.socials) };
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${site.url}/#organization`,
+        name: site.name,
+        url: site.url,
+        description: site.description,
+        logo: { '@type': 'ImageObject', url: `${site.url}/opengraph-image`, width: 1200, height: 630 },
+        image: `${site.url}/opengraph-image`,
+        sameAs: Object.values(site.socials),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        name: site.name,
+        url: site.url,
+        description: site.description,
+        inLanguage: 'en-NG',
+        publisher: { '@id': `${site.url}/#organization` },
+      },
+    ],
+  };
   return (
-    <html lang="en">
+    <html lang="en-NG">
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <header className="site-header">

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { categories } from '@/lib/site';
+import { categories, site } from '@/lib/site';
 import { getPosts } from '@/lib/posts';
 import { Breadcrumbs, GuideCard, CtaBand, PillarPills, icons } from '@/components/Inner';
 
@@ -8,7 +8,19 @@ export function generateStaticParams() { return categories.map((c) => ({ slug: c
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const c = categories.find((x) => x.slug === slug);
-  return c ? { title: c.name, description: c.desc, alternates: { canonical: `/category/${c.slug}` } } : {};
+  if (!c) return {};
+  const hasPosts = getPosts().some((p) => p.category === c.slug);
+  const url = `${site.url}/category/${c.slug}`;
+  const image = { url: '/opengraph-image', width: 1200, height: 630, alt: c.seoTitle };
+  return {
+    title: c.seoTitle,
+    description: c.desc,
+    alternates: { canonical: `/category/${c.slug}` },
+    // Empty hubs stay out of the index (and sitemap) until first guides publish.
+    robots: hasPosts ? undefined : { index: false, follow: true },
+    openGraph: { type: 'website', url, siteName: site.name, locale: 'en_NG', title: c.seoTitle, description: c.desc, images: [image] },
+    twitter: { card: 'summary_large_image', title: c.seoTitle, description: c.desc, images: [image] },
+  };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -16,8 +28,22 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!c) notFound();
   const posts = getPosts().filter((p) => p.category === slug);
   const others = categories.filter((x) => x.slug !== slug);
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'CollectionPage',
+    '@id': `${site.url}/category/${c.slug}#collection`,
+    name: c.seoTitle, description: c.desc, url: `${site.url}/category/${c.slug}`,
+    inLanguage: 'en-NG', isPartOf: { '@id': `${site.url}/#website` },
+    mainEntity: {
+      '@type': 'ItemList', numberOfItems: posts.length,
+      itemListElement: posts.map((post, i) => ({
+        '@type': 'ListItem', position: i + 1, name: post.title,
+        url: `${site.url}/articles/${post.slug}`,
+      })),
+    },
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="page-hero">
         <div className="wrap">
           <Breadcrumbs trail={[{ label: 'Home', href: '/' }, { label: c.name }]} />

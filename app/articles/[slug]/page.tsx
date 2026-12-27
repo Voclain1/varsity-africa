@@ -8,7 +8,24 @@ export function generateStaticParams() { return getPosts().map((p) => ({ slug: p
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getPost(slug);
-  return p ? { title: p.title, description: p.description, alternates: { canonical: `/articles/${p.slug}` }, openGraph: { type: 'article', title: p.title, description: p.description } } : {};
+  if (!p) return {};
+  const cat = categories.find((c) => c.slug === p.category);
+  const url = `${site.url}/articles/${p.slug}`;
+  const image = { url: '/opengraph-image', width: 1200, height: 630, alt: p.title };
+  return {
+    title: p.title,
+    description: p.description,
+    keywords: p.tags,
+    authors: [{ name: p.author }],
+    alternates: { canonical: `/articles/${p.slug}` },
+    openGraph: {
+      type: 'article', url, siteName: site.name, locale: 'en_NG',
+      title: p.title, description: p.description, images: [image],
+      publishedTime: p.date, modifiedTime: p.updated,
+      authors: [p.author], section: cat?.name ?? p.category, tags: p.tags,
+    },
+    twitter: { card: 'summary_large_image', title: p.title, description: p.description, images: [image] },
+  };
 }
 function slugify(s: string) { return s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,7 +45,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const mins = Math.max(1, Math.round(words / 200));
   const related = [...getPosts().filter((x) => x.slug !== p.slug && x.category === p.category),
                    ...getPosts().filter((x) => x.slug !== p.slug && x.category !== p.category)].slice(0, 3);
-  const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated, author: { '@type': 'Organization', name: 'Varsity Africa' }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/logo.svg` } }, mainEntityOfPage: `${site.url}/articles/${p.slug}` };
+  const isOrgAuthor = !p.author || p.author === site.name;
+  const schema = {
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: p.title, description: p.description,
+    image: [{ '@type': 'ImageObject', url: `${site.url}/opengraph-image`, width: 1200, height: 630 }],
+    inLanguage: 'en-NG', articleSection: cat?.name ?? p.category,
+    keywords: (p.tags ?? []).join(', '), wordCount: words,
+    datePublished: p.date, dateModified: p.updated,
+    author: isOrgAuthor
+      ? { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: site.url }
+      : { '@type': 'Person', name: p.author },
+    publisher: { '@id': `${site.url}/#organization` },
+    isPartOf: { '@id': `${site.url}/#website` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${site.url}/articles/${p.slug}` },
+  };
   return (
     <>
       <section className="page-hero article-hero">
