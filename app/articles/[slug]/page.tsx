@@ -72,15 +72,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="page-hero article-hero">
         <div className="wrap narrow">
           <Breadcrumbs trail={[{ label: 'Home', href: '/' }, ...(cat ? [{ label: cat.name, href: `/category/${cat.slug}` }] : []), { label: p.title }]} />
-          <p className="chip"><span className="chip-dot" /> {cat?.name ?? p.category}</p>
           <h1>{p.title}</h1>
           <p className="page-hero-sub">{p.description}</p>
-          <div className="hero-stat-pills">
+          <p className="article-meta">
             <span>By {p.author}</span>
-            <span>Published {fmtDate(p.date)}</span>
-            <span>Updated {fmtDate(p.updated)}</span>
+            <span>Published <time dateTime={p.date}>{fmtDate(p.date)}</time></span>
+            <span>Updated <time dateTime={p.updated}>{fmtDate(p.updated)}</time></span>
             <span>{mins} min read</span>
-          </div>
+          </p>
         </div>
       </section>
       <section className="section inner-section">
