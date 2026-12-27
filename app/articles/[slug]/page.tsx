@@ -1,4 +1,90 @@
-import {notFound} from 'next/navigation'; import {getPost,getPosts,render} from '@/lib/posts'; import {site} from '@/lib/site';
-export function generateStaticParams(){return getPosts().map(p=>({slug:p.slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=getPost(slug);return p?{title:p.title,description:p.description,alternates:{canonical:`/articles/${p.slug}`}}:{}}
-export default async function Page({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=getPost(slug);if(!p)notFound();const html=await render(p.content);const schema={'@context':'https://schema.org','@type':'Article',headline:p.title,description:p.description,datePublished:p.date,dateModified:p.updated,author:{'@type':'Organization',name:'Varsity Africa'},publisher:{'@type':'Organization',name:site.name},mainEntityOfPage:`${site.url}/articles/${p.slug}`};return <article className="prose"><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><p className="tag">{p.category}</p><h1>{p.title}</h1><p className="meta">Published {p.date} · Updated {p.updated} · {p.author}</p><div dangerouslySetInnerHTML={{__html:html}}/></article>}
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getPost, getPosts, render } from '@/lib/posts';
+import { categories, site } from '@/lib/site';
+import { Breadcrumbs, GuideCard, CtaBand, fmtDate, icons } from '@/components/Inner';
+
+export function generateStaticParams() { return getPosts().map((p) => ({ slug: p.slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = getPost(slug);
+  return p ? { title: p.title, description: p.description, alternates: { canonical: `/articles/${p.slug}` }, openGraph: { type: 'article', title: p.title, description: p.description } } : {};
+}
+function slugify(s: string) { return s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = getPost(slug);
+  if (!p) notFound();
+  const cat = categories.find((c) => c.slug === p.category);
+  let html = await render(p.content);
+  const toc: { id: string; text: string }[] = [];
+  html = html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '');
+    const id = slugify(text);
+    toc.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+  const words = p.content.split(/\s+/).length;
+  const mins = Math.max(1, Math.round(words / 200));
+  const related = [...getPosts().filter((x) => x.slug !== p.slug && x.category === p.category),
+                   ...getPosts().filter((x) => x.slug !== p.slug && x.category !== p.category)].slice(0, 3);
+  const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated, author: { '@type': 'Organization', name: 'Varsity Africa' }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: `${site.url}/logo.svg` } }, mainEntityOfPage: `${site.url}/articles/${p.slug}` };
+  return (
+    <>
+      <section className="page-hero article-hero">
+        <div className="wrap narrow">
+          <Breadcrumbs trail={[{ label: 'Home', href: '/' }, ...(cat ? [{ label: cat.name, href: `/category/${cat.slug}` }] : []), { label: p.title }]} />
+          <p className="chip"><span className="chip-dot" /> {icons[p.category] ?? '📚'} {cat?.name ?? p.category}</p>
+          <h1>{p.title}</h1>
+          <p className="page-hero-sub">{p.description}</p>
+          <div className="hero-stat-pills">
+            <span>By {p.author}</span>
+            <span>Published {fmtDate(p.date)}</span>
+            <span>Updated {fmtDate(p.updated)}</span>
+            <span>{mins} min read</span>
+          </div>
+        </div>
+      </section>
+      <section className="section inner-section">
+        <div className="wrap article-layout">
+          <article className="article-card">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+            <div className="prose-body" dangerouslySetInnerHTML={{ __html: html }} />
+            <aside className="verify-note">
+              <strong>Verify before you act.</strong> Dates, fees and requirements change. Confirm on the official source linked in this guide before paying anyone or submitting an application.
+            </aside>
+            {p.tags?.length > 0 && (
+              <p className="tag-row">{p.tags.map((t) => <span key={t} className="tag">#{t}</span>)}</p>
+            )}
+          </article>
+          <aside className="article-side">
+            {toc.length > 1 && (
+              <nav className="toc-card" aria-label="In this guide">
+                <p className="toc-title">In this guide</p>
+                <ol>{toc.map((t, i) => <li key={t.id}><a href={`#${t.id}`}><span>0{i + 1}</span>{t.text}</a></li>)}</ol>
+              </nav>
+            )}
+            <div className="side-card side-dark">
+              <p className="side-icon" aria-hidden="true">{icons[p.category] ?? '📚'}</p>
+              <h3>More on {cat?.name ?? 'Varsity Africa'}</h3>
+              <p>{cat?.desc}</p>
+              {cat && <Link className="btn btn-amber" href={`/category/${cat.slug}`}>Browse {cat.name}</Link>}
+            </div>
+          </aside>
+        </div>
+        <div className="wrap">
+          <div className="inner-cta-wrap"><CtaBand /></div>
+        </div>
+      </section>
+      {related.length > 0 && (
+        <section className="section section-white inner-section">
+          <div className="wrap">
+            <p className="chip"><span className="chip-dot" /> Keep reading</p>
+            <h2 className="section-title">Related <span className="grey">guides</span></h2>
+            <div className="guide-grid">{related.map((r, i) => <GuideCard key={r.slug} post={r} index={i} />)}</div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
