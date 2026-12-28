@@ -144,7 +144,7 @@ export default function Home() {
           <p className="chip"><span className="chip-dot" /> Latest guides</p>
           <h2 className="section-title">Start reading, <span className="grey">start preparing</span></h2>
           <div className="guide-grid">
-            {posts.map((p) => <GuideCard key={p.slug} post={p} />)}
+            {posts.map((p, i) => <GuideCard key={p.slug} post={p} index={i} priority={i < 3} />)}
           </div>
         </div>
       </section>

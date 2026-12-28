@@ -48,6 +48,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     toc.push({ id, text });
     return `<h2 id="${id}">${inner}</h2>`;
   });
+  // Featured image is first in the body: reserve its 8/5 box and load it
+  // first so the article never shifts while it arrives.
+  html = html.replace(/<img /, '<img width="1920" height="1200" fetchpriority="high" decoding="async" ');
   const words = p.content.split(/\s+/).length;
   const mins = Math.max(1, Math.round(words / 200));
   const related = [...getPosts().filter((x) => x.slug !== p.slug && x.category === p.category),

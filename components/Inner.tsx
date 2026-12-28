@@ -28,12 +28,13 @@ export function Breadcrumbs({ trail }: { trail: { label: string; href?: string }
   );
 }
 
-export function GuideCard({ post }: { post: Post; index?: number }) {
+export function GuideCard({ post, priority = false }: { post: Post; index?: number; priority?: boolean }) {
   return (
     <Link href={`/articles/${post.slug}`} className="guide-card">
       <span className="guide-art">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="guide-img" src={post.featuredImage} alt={post.featuredAlt} width={1200} height={750} loading="lazy" decoding="async" />
+        <img className="guide-img" src={post.featuredImage} alt={post.featuredAlt} width={1920} height={1200}
+          loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} decoding="async" />
       </span>
       <span className="guide-body">
         <strong>{post.title}</strong>

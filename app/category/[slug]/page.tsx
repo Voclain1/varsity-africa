@@ -65,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <p className="chip"><span className="chip-dot" /> Latest in {c.name}</p>
           <h2 className="section-title">Start with these <span className="grey">guides</span></h2>
           {posts.length ? (
-            <div className="guide-grid">{posts.map((p, i) => <GuideCard key={p.slug} post={p} index={i} />)}</div>
+            <div className="guide-grid">{posts.map((p, i) => <GuideCard key={p.slug} post={p} index={i} priority={i < 3} />)}</div>
           ) : (
             <div className="empty-card">
               <p className="empty-icon" aria-hidden="true"><Icon name={c.slug} size={56} /></p>

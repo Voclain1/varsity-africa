@@ -2,6 +2,7 @@ import './globals.css';
 import Link from 'next/link';
 import type { Metadata, Viewport } from 'next';
 import { site, categories } from '@/lib/site';
+import Preloader from '@/components/Preloader';
 
 const homeTitle = 'Varsity Africa — Nigeria & Africa Education Guide';
 
@@ -56,12 +57,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG">
       <body>
+        <Preloader />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <header className="site-header">
           <div className="wrap">
             <div className="pill-nav">
               <Link className="brand" href="/" aria-label="Varsity Africa home">
-                <img src="/logo.svg" alt="" width={40} height={40} />
+                <img src="/logo.svg" alt="" width={40} height={40} fetchPriority="high" />
                 <span>Varsity<em>Africa</em></span>
               </Link>
               <nav aria-label="Main">
@@ -78,7 +80,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="wrap">
             <div className="footer-top">
               <div>
-                <p className="footer-brand"><img src="/logo.svg" alt="" width={44} height={44} /> Varsity Africa</p>
+                <p className="footer-brand"><img src="/logo.svg" alt="" width={44} height={44} loading="lazy" decoding="async" /> Varsity Africa</p>
                 <p className="footer-tag">{site.tagline}</p>
                 <p className="footer-note">Independent education guide. Always confirm dates, fees and deadlines on official sources.</p>
               </div>
