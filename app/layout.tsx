@@ -102,6 +102,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <a href={site.socials.tiktok} rel="me noopener" target="_blank">TikTok</a>
               </div>
             </div>
+            <p className="footer-note">© {new Date().getFullYear()} Varsity Africa. All rights reserved.</p>
             <p className="giant-wordmark" aria-hidden="true">VarsityAfrica</p>
           </div>
         </footer>
