@@ -2,7 +2,7 @@
 title: "Second Term Resumption Dates January 2027 in Nigeria: Lagos 11 January, Earliest States 4 January"
 slug: "second-term-resumption-dates-january-2027-nigeria"
 category: "admissions"
-description: "There is no single second term resumption date for Nigeria in January 2027. Lagos resumes Monday 11 January, Ogun, Oyo and Rivers are reported for 4 January, and Akwa Ibom and Borno for 18 January. Check your state and your school."
+description: "There is no single second term resumption date for Nigeria in January 2027. Lagos resumes Monday 11 January, Ekiti, Ogun, Oyo, Rivers and Ondo are reported for 4 January, and Akwa Ibom and Borno for 18 January. Check your state and your school."
 date: "2027-01-01"
 updated: "2027-01-01"
 author: "Varsity Africa"
@@ -13,14 +13,14 @@ tags: ["resumption", "second term", "school calendar", "Lagos", "Nigeria schools
 
 ![Nigerian primary and secondary school pupils with school bags returning to school for second term in January](/images/featured/second-term-resumption-dates-january-2027-nigeria.svg)
 
-There is no single second term resumption date for primary and secondary schools in Nigeria in January 2027. Lagos public and private schools resume on **Monday, 11 January 2027**. Ogun, Oyo and Rivers are reported to resume earlier, on **Monday, 4 January 2027**. Kwara resumes on 11 January, Delta is reported for 11 January, and Akwa Ibom and Borno are reported for **Monday, 18 January 2027**. Confirm your child's school before you travel.
+There is no single second term resumption date for primary and secondary schools in Nigeria in January 2027. Lagos public and private schools resume on **Monday, 11 January 2027**. Ekiti, Ogun, Oyo, Rivers and Ondo are reported to resume earlier, on **Monday, 4 January 2027**. Kwara resumes on 11 January, Delta is reported for 11 January, and Akwa Ibom and Borno are reported for **Monday, 18 January 2027**. Confirm your child's school before you travel.
 
 ## Key facts
 
 | Item | Detail | Status |
 |---|---|---|
 | National date | None. Each state sets its own school calendar | Confirmed position |
-| Earliest date in this guide | Monday, 4 January 2027: Ogun, Oyo, Rivers | Reported |
+| Earliest date in this guide | Monday, 4 January 2027: Ekiti, Ogun, Oyo, Rivers, Ondo | Reported |
 | Lagos | Monday, 11 January 2027, public and private primary and secondary schools | Confirmed |
 | Kwara | Monday, 11 January 2027 | Confirmed |
 | Delta | Monday, 11 January 2027, from a reported provisional calendar | Reported |
@@ -37,6 +37,8 @@ In this guide, **Confirmed** means we found the date on an official government o
 |---|---|---|---|
 | Lagos | Monday, 11 January 2027 | Confirmed | Lagos State Ministry of Basic and Secondary Education / Office of Education Quality Assurance (OEQA) approved harmonised calendar |
 | Kwara | Monday, 11 January 2027 | Confirmed | Kwara State Government approved 2026/2027 school academic calendar, published on the state government's official Facebook page |
+| Ekiti | Monday, 4 January 2027 | Reported | Punch reported Ministry of Education Permanent Secretary Bayode Ogunmola statement, 1 January 2027; 13-week term to 2 April 2027 |
+| Ondo | Monday, 4 January 2027 | Reported | Legit and Southwest roundups reported Ondo vacation from 14 December 2026 and resumption 4 January 2027; official page not opened |
 | Ogun | Monday, 4 January 2027 | Reported | Punch and other outlets reported the statement by Commissioner for Education, Science and Technology, Prof. Abayomi Arigbabu |
 | Oyo | Monday, 4 January 2027 | Reported | Tribune reported the Oyo State Government 2026/2027 academic calendar for public and private schools |
 | Rivers | Monday, 4 January 2027 | Reported | Reports of a Rivers State Ministry of Education public notice signed by Permanent Secretary Dr Mina Tele Ikuru |
@@ -54,11 +56,13 @@ Lagos runs one harmonised calendar for public and private primary and secondary 
 
 Commissioner for Basic and Secondary Education Jamiu Alli-Balogun announced the calendar in July 2026 after stakeholder consultations facilitated by OEQA. Schools running international curricula that wanted different dates had to apply for calendar flexibility under the state's guidelines, so a small number of such schools may differ. If your child's school is one of them, the school's own letter governs.
 
-## The 4 January states: Ogun, Oyo and Rivers
+## The 4 January states: Ekiti, Ogun, Oyo, Rivers and Ondo (reported)
+
+Ekiti public and private schools are reported to resume Monday, 4 January 2027 for a 13-week term ending Friday, 2 April 2027, according to Punch reporting a statement by Ministry of Education Permanent Secretary Bayode Ogunmola on 1 January 2027. Ondo is also reported for 4 January in Southwest roundups; no official Ondo page was opened, so confirm with your school.
 
 Parents in these states have the least time. Reports say Ogun public and private primary and secondary schools and government technical colleges went on first term holiday from Monday, 14 December 2026 to Friday, 1 January 2027, and resume on Monday, 4 January 2027. Oyo is reported on the same pattern, with second term running to Friday, 2 April 2027. Rivers is reported to have closed first term on Friday, 11 December 2026 and to resume second term on Monday, 4 January 2027 for public and private schools.
 
-Because we could not open an official state page for these three dates, we label them Reported. The reports are consistent and name the responsible ministry officials, but your school's end-of-term newsletter is still the document to obey if it says something different.
+Because we could not open an official state page for these dates, we label them Reported. The reports are consistent and name the responsible ministry officials, but your school's end-of-term newsletter is still the document to obey if it says something different.
 
 ## The 11 January states: Kwara and Delta
 
@@ -102,7 +106,7 @@ Older children moving to university or preparing for admission exams have differ
 Monday, 11 January 2027, for public and private primary and secondary schools, under the approved harmonised calendar published by OEQA. The term has 61 school days and the second half ends on Friday, 16 April 2027.
 
 **Which states resume on 4 January 2027?**
-Ogun, Oyo and Rivers are reported to resume on Monday, 4 January 2027. We label these Reported because the dates came from news reports of ministry announcements, not official pages we could open.
+Ekiti, Ogun, Oyo, Rivers and Ondo are reported to resume on Monday, 4 January 2027. We label these Reported because the dates came from news reports of ministry announcements, not official pages we could open.
 
 **Which states resume on 18 January 2027?**
 Akwa Ibom and Borno are reported to resume on Monday, 18 January 2027 after revised ministry notices in December 2026. Confirm with your school, because both dates are Reported in this guide.
@@ -118,4 +122,4 @@ Do not borrow another state's date. Ask your child's school for its approved cal
 
 ## Sources and verification
 
-Checked 31 December 2026 (Lagos). Confirmed: Lagos State Ministry of Basic and Secondary Education / Office of Education Quality Assurance, 2026/2027 Approved Harmonised Academic Calendar (oeqalagos.com/wp-content/uploads/2026/07/APPROVED-2026_2027-HARMONISED-ACADEMIC-CALENDAR-AS-RELEASED.pdf), second term resumption Monday, 11 January 2027, 61 school days, second half to Friday, 16 April 2027; Kwara State Government official Facebook page, Kwara State Approved School Academic Calendar for 2026/2027 Academic Session, second term resumption 11 January 2027, boarders on the preceding Sunday. Reported: Punch on the Ogun ministry statement by Prof. Abayomi Arigbabu; Tribune on the Oyo State Government 2026/2027 calendar; Elanhub and The Tide reporting the Rivers Ministry of Education notice signed by Dr Mina Tele Ikuru; The Trumpet on Delta's approved provisional calendar; SchoolGist and other outlets reporting the Akwa Ibom ministry notice signed by Prof. Ubong Essien Umoh; Daily Times and Galaxy TV reporting the Borno ministry addendum of 8 December 2026. Unconfirmed: no FCT Education Secretariat date and no single nationwide Federal Unity Colleges circular found on 31 December 2026; Federal Government College Rubochi principal's newsletter of 28 December 2026 (fgcrubochi.sch.ng/news/37) gives Sunday, 10 January 2027 for that college only. Weekdays were checked against the calendar. Dates can change by later government circular, so confirm with your child's school before travelling.
+Checked 31 December 2026 and updated 1 January 2027 (Lagos). Ekiti and Ondo added 1 January 2027 as Reported: Punch reporting Ekiti Permanent Secretary Bayode Ogunmola; Legit and Southwest roundups for Ondo, official page not opened. Confirmed: Lagos State Ministry of Basic and Secondary Education / Office of Education Quality Assurance, 2026/2027 Approved Harmonised Academic Calendar (oeqalagos.com/wp-content/uploads/2026/07/APPROVED-2026_2027-HARMONISED-ACADEMIC-CALENDAR-AS-RELEASED.pdf), second term resumption Monday, 11 January 2027, 61 school days, second half to Friday, 16 April 2027; Kwara State Government official Facebook page, Kwara State Approved School Academic Calendar for 2026/2027 Academic Session, second term resumption 11 January 2027, boarders on the preceding Sunday. Reported: Punch on the Ogun ministry statement by Prof. Abayomi Arigbabu; Tribune on the Oyo State Government 2026/2027 calendar; Elanhub and The Tide reporting the Rivers Ministry of Education notice signed by Dr Mina Tele Ikuru; The Trumpet on Delta's approved provisional calendar; SchoolGist and other outlets reporting the Akwa Ibom ministry notice signed by Prof. Ubong Essien Umoh; Daily Times and Galaxy TV reporting the Borno ministry addendum of 8 December 2026. Unconfirmed: no FCT Education Secretariat date and no single nationwide Federal Unity Colleges circular found on 31 December 2026; Federal Government College Rubochi principal's newsletter of 28 December 2026 (fgcrubochi.sch.ng/news/37) gives Sunday, 10 January 2027 for that college only. Weekdays were checked against the calendar. Dates can change by later government circular, so confirm with your child's school before travelling.
