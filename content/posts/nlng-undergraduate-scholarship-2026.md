@@ -4,7 +4,7 @@ slug: "nlng-undergraduate-scholarship-2026"
 category: "scholarships"
 description: "The NLNG Undergraduate Scholarship 2026 is open to first-year students at Nigerian federal and state universities. It is free and closes 31 December 2026."
 date: "2026-12-29"
-updated: "2026-12-29"
+updated: "2027-01-01"
 author: "Varsity Africa"
 featuredImage: "/images/featured/nlng-undergraduate-scholarship-2026.svg"
 featuredAlt: "NLNG Undergraduate Scholarship 2026 for Nigerian first-year students on a university campus"
@@ -13,7 +13,9 @@ tags: ["NLNG Undergraduate Scholarship", "NLNG", "UGSS", "scholarships", "Nigeri
 
 ![NLNG Undergraduate Scholarship 2026 for Nigerian first-year students on a university campus](/images/featured/nlng-undergraduate-scholarship-2026.svg)
 
-First-year students at Nigerian federal and state universities can apply now for the 2026 NLNG Undergraduate Scholarship Scheme (UGSS). You need at least 200 in the 2026 Unified Tertiary Matriculation Examination (UTME) and five O-Level credits in one sitting. Applications are free, close on **Thursday, 31 December 2026 at 11:59 p.m. West Africa Time (WAT)**, and are accepted only on the official NLNG scholarship portal.
+> **Closed:** Applications for the 2026 NLNG Undergraduate Scholarship closed on 31 December 2026 at 11:59 p.m. WAT. No extension had been announced as at 1 January 2027. The eligibility details below are kept for record.
+
+First-year students at Nigerian federal and state universities could apply for the 2026 NLNG Undergraduate Scholarship Scheme (UGSS). You need at least 200 in the 2026 Unified Tertiary Matriculation Examination (UTME) and five O-Level credits in one sitting. Applications are free, close on **Thursday, 31 December 2026 at 11:59 p.m. West Africa Time (WAT)**, and are accepted only on the official NLNG scholarship portal.
 
 ## Key facts
 

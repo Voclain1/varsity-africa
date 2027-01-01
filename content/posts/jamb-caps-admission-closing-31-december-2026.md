@@ -4,7 +4,7 @@ slug: "jamb-caps-admission-closing-31-december-2026"
 category: "admissions"
 description: "2026/2027 admissions for polytechnics, colleges of education and other tertiary institutions close 31 December 2026. Check CAPS, accept your offer, clear transfer approval and print your admission letter."
 date: "2026-12-30"
-updated: "2026-12-30"
+updated: "2027-01-01"
 author: "Varsity Africa"
 featuredImage: "/images/featured/jamb-caps-admission-closing-31-december-2026.svg"
 featuredAlt: "Student checking a CAPS admission offer on a phone on campus"
@@ -12,6 +12,8 @@ tags: ["JAMB", "CAPS", "admissions", "Nigeria", "polytechnic"]
 ---
 
 ![Student checking a CAPS admission offer on a phone on campus](/images/featured/jamb-caps-admission-closing-31-december-2026.svg)
+
+> **Closed:** CAPS admissions for polytechnics, monotechnics and colleges of education closed on 31 December 2026. No extension had been announced as at 1 January 2027. If you missed out, JAMB 2027 registration closes on 17 January 2027 — see our [JAMB 2027 registration guide](/articles/jamb-2027-registration-closing-date-fees-how-to-register).
 
 If you are waiting on a polytechnic, monotechnic, college of education or other tertiary institution for 2026/2027 admission, **tomorrow, 31 December 2026, is the closing date**. Check your status on the Joint Admissions and Matriculation Board (JAMB) Central Admissions Processing System (CAPS) today, accept any offer you want, and clear any transfer approval waiting for your response. Public universities closed on 31 October and private universities on 30 November, so this final date is not for them.
 

@@ -4,7 +4,7 @@ slug: "female-scholars-foundation-scholarship-2026"
 category: "scholarships"
 description: "The Female Scholars Foundation Scholarship 2026 supports women aged 20 or under from public secondary schools, admitted to a public university with 240+ in 2026 JAMB and five distinctions. Applications close 31 December 2026."
 date: "2026-12-29"
-updated: "2026-12-29"
+updated: "2027-01-01"
 author: "Varsity Africa"
 featuredImage: "/images/featured/female-scholars-foundation-scholarship-2026.svg"
 featuredAlt: "Young Nigerian female university student holding books and a folder on university steps, Female Scholars Foundation Scholarship 2026"
@@ -13,7 +13,9 @@ tags: ["Female Scholars Foundation", "scholarships", "Nigeria", "women", "public
 
 ![Young Nigerian female university student holding books and a folder on university steps, Female Scholars Foundation Scholarship 2026](/images/featured/female-scholars-foundation-scholarship-2026.svg)
 
-Young women aged **20 or under** who graduated from a public secondary school and have admission into a Nigerian public university can apply for the Female Scholars Foundation (FSF) 2026 University Scholarship Programme. You need at least **240 in the 2026 Joint Admissions and Matriculation Board (JAMB) examination** and **five distinctions (A1–B3) in WAEC or NECO**. Applications are free and close on **Thursday, 31 December 2026** — no closing time is stated, so submit before the day ends.
+> **Closed:** Applications for the Female Scholars Foundation 2026 University Scholarship closed on 31 December 2026. No extension had been announced as at 1 January 2027. The eligibility details below are kept for record.
+
+Young women aged **20 or under** who graduated from a public secondary school and have admission into a Nigerian public university could apply for the Female Scholars Foundation (FSF) 2026 University Scholarship Programme. You need at least **240 in the 2026 Joint Admissions and Matriculation Board (JAMB) examination** and **five distinctions (A1–B3) in WAEC or NECO**. Applications are free and close on **Thursday, 31 December 2026** — no closing time is stated, so submit before the day ends.
 
 ## Key facts
 
